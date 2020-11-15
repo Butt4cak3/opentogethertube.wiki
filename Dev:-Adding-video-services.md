@@ -178,3 +178,15 @@ This method receives an array of request objects each containing a video and a `
 For most APIs you will probably only need the ID. The purpose of the `missingInfo` property is described in `fetchVideoInfo`.
 
 `fetchManyVideoInfo` must return an array of `Video` objects.
+
+#### Example
+```js
+  async fetchManyVideoInfo(requests) {
+    // If your API only allows single video queries, you can just delegate to
+    // fetchVideoInfo.
+    const videos = Promise.all(
+      requests.map((request) => this.fetchVideoInfo(request.id))
+    );
+    return videos;
+  }
+```
